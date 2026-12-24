@@ -1,2 +1,31 @@
-Simple, fast, and responsive Weather App built with Next.js.
-Check the current weather and 4-day forecast for your location with an intuitive, minimalistic design. Perfect for desktop and mobile users.
+# Aqua
+
+A minimal weather app that shows the current conditions and a 4-day forecast for your location.
+
+**[Live demo](https://aqua-wine.vercel.app)**
+
+![Aqua showing the current weather and a 4-day forecast](docs/screenshot.png)
+
+## Features
+
+- Detects your location through the browser.
+- Current temperature, minimum, maximum and humidity.
+- 4-day forecast.
+- Responsive layout for desktop and mobile.
+
+The interface is in Spanish. Your browser will ask for permission to use your location.
+
+## Built with
+
+Next.js, React, TypeScript, Tailwind CSS and the [OpenWeather API](https://openweathermap.org/api).
+
+## Run locally
+
+```
+git clone https://github.com/magthx/Aqua.git
+cd Aqua
+npm install
+npm run dev
+```
+
+Then open `http://localhost:3000`.
