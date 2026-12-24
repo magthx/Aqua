@@ -1,5 +1,7 @@
 # Aqua
 
+English | [Español](README.es.md)
+
 [![ci](https://github.com/magthx/Aqua/actions/workflows/ci.yml/badge.svg)](https://github.com/magthx/Aqua/actions/workflows/ci.yml)
 
 A weather app with current conditions, an hourly view and a 7-day forecast for any city.
