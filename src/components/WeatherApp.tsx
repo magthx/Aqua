@@ -138,10 +138,6 @@ export default function WeatherApp() {
         <footer className="py-4 text-center text-sm text-white/65">
           Datos de{" "}
           <a className="underline" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
-          {" · "}Creado por{" "}
-          <a className="underline" href="https://github.com/magthx" target="_blank" rel="noopener noreferrer">Dylan Magallón</a>
-          {" · "}
-          <a className="underline" href="https://www.linkedin.com/in/dylan-magall%C3%B3n-565bb5326/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </footer>
       </div>
     </div>
