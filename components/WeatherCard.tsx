@@ -1,8 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
 
-const API_KEY = "4682c02ff92368e5d85b62cb093b61b9";
-
 type WeatherData = {
   main: { temp: number; temp_min: number; temp_max: number; humidity: number };
   weather: { main: string; description: string; icon: string }[];
@@ -27,26 +25,15 @@ export default function WeatherApp() {
       async (position) => {
         const { latitude, longitude } = position.coords;
         try {
-          const geoRes = await fetch(
-            `https://api.openweathermap.org/geo/1.0/reverse?lat=${latitude}&lon=${longitude}&limit=1&appid=${API_KEY}`
-          );
-          const geoData = await geoRes.json();
+          const res = await fetch(`/api/weather?lat=${latitude}&lon=${longitude}`);
+          if (!res.ok) throw new Error(`Weather request failed: ${res.status}`);
+          const { geo: geoData, weather: weatherData, forecast: forecastData } = await res.json();
           if (geoData && geoData.length > 0) {
             setLocation({ name: geoData[0].name, country: geoData[0].country });
           } else {
             setLocation({ name: "Ubicación desconocida", country: "" });
           }
-
-          const weatherRes = await fetch(
-            `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric&lang=es`
-          );
-          const weatherData = await weatherRes.json();
           setWeather(weatherData);
-
-          const forecastRes = await fetch(
-            `https://api.openweathermap.org/data/2.5/forecast?lat=${latitude}&lon=${longitude}&appid=${API_KEY}&units=metric&lang=es`
-          );
-          const forecastData = await forecastRes.json();
 
           const dailyForecast: ForecastItem[] = [];
           const today = new Date().toISOString().split("T")[0];

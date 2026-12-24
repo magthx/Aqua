@@ -25,7 +25,8 @@ Next.js, React, TypeScript, Tailwind CSS and the [OpenWeather API](https://openw
 git clone https://github.com/magthx/Aqua.git
 cd Aqua
 npm install
+echo "OPENWEATHER_API_KEY=your_key" > .env.local
 npm run dev
 ```
 
-Then open `http://localhost:3000`.
+Then open `http://localhost:3000`. You need a free [OpenWeather API key](https://home.openweathermap.org/api_keys); it stays on the server.
