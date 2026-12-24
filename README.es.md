@@ -1,6 +1,6 @@
 # Aqua
 
-[English](README.md) | Español
+[English](README.md) | Español | [简体中文](README.zh-CN.md)
 
 [![ci](https://github.com/magthx/Aqua/actions/workflows/ci.yml/badge.svg)](https://github.com/magthx/Aqua/actions/workflows/ci.yml)
 
