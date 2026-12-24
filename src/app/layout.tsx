@@ -1,43 +1,26 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const geist = Geist({ subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = "Aqua · El clima de tu ciudad";
+const description = "Clima actual, pronóstico por hora y a 7 días para cualquier ciudad.";
 
-export const metadata = {
-  title: "Aqua | Clima en tiempo real | Pronóstico de clima",
-  description:
-    "Consulta el clima actual y el pronóstico de los próximos días de forma rápida y responsiva.",
-  keywords: ["clima", "weather app", "pronóstico", "tiempo"],
-  authors: [{ name: "Dylan Magallón" }],
-  openGraph: {
-    title: "Aqua - Tu clima en tiempo real",
-    description: "Consulta el clima actual y el pronóstico fácilmente.",
-    siteName: "Aqua",
-    locale: "es_ES",
-    type: "website",
-  },
+export const metadata: Metadata = {
+  metadataBase: new URL("https://aqua-wine.vercel.app"),
+  title,
+  description,
+  authors: [{ name: "Dylan Magallón", url: "https://github.com/magthx" }],
+  openGraph: { title, description, siteName: "Aqua", locale: "es_MX", type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0c4a6e" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body className={`${geist.className} antialiased`}>{children}</body>
     </html>
   );
 }

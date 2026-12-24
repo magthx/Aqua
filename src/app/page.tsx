@@ -1,10 +1,5 @@
-import WeatherCard from "../../components/WeatherCard"
-import Header from "../../components/Header"
+import WeatherApp from "@/components/WeatherApp";
+
 export default function Home() {
-  return (
-    <>
-      <Header />
-      <WeatherCard />
-    </>
-  )
+  return <WeatherApp />;
 }
