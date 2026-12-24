@@ -37,3 +37,7 @@ npm run dev
 ```
 
 Then open `http://localhost:3000`. Run the checks with `npm test` and `npm run lint`.
+
+## License
+
+[MIT](LICENSE)

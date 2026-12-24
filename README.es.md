@@ -35,3 +35,7 @@ npm run dev
 ```
 
 Después abre `http://localhost:3000`. Las comprobaciones se ejecutan con `npm test` y `npm run lint`.
+
+## Licencia
+
+[MIT](LICENSE)
